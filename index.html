@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis URLs interesantes</title>
+<style>
+:root{--bg:#f1f6fd;--card:#fff;--text:#0f1a2e;--muted:#5b6b86;--line:#dce5f3;--accent:#1f6feb;--accent2:#38bdf8;--shadow:0 6px 24px rgba(30,80,160,.1);--r:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--text:#eaf1fc;--muted:#8fa3c4;--line:#24324d;--accent:#5aa2ff;--accent2:#22b8e8;--shadow:0 6px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--text:#eaf1fc;--muted:#8fa3c4;--line:#24324d;--accent:#5aa2ff;--accent2:#22b8e8;--shadow:0 6px 24px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:18px 20px 52px}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:clamp(20px,4vw,26px);letter-spacing:-.5px}
+.sub{opacity:.85;margin:6px 0 0}
+.icon-btn{background:rgba(255,255,255,.2);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
+main{margin-top:-34px;padding:0 16px 60px}
+.bar{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 220px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:12px 14px;border-radius:12px;font:inherit}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;font:inherit;font-weight:600}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.add{background:var(--text);color:var(--bg);border:0;padding:12px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:14px}
+.grid.list{grid-template-columns:1fr;gap:6px}
+.grid.list .card{flex-direction:row;align-items:center;gap:14px;padding:8px 12px}
+.grid.list .card:hover{transform:none;border-color:var(--accent)}
+.grid.list .row{flex:1 1 40%;min-width:0}
+.grid.list .note{flex:1 1 28%;min-width:0}
+.grid.list .go{padding:5px 14px;white-space:nowrap}
+.grid.list .foot{margin-top:0;gap:10px}
+@media (max-width:640px){.grid.list .note,.grid.list .badge{display:none}.grid.list .card{gap:8px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.row{display:flex;gap:10px;align-items:center;min-width:0}
+.av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:none}
+.t{font-weight:700;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.d{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:11px;line-height:1.3}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--accent)}
+.acts button{border:0;background:transparent;cursor:pointer;font-size:13px;padding:2px 3px;color:var(--muted)}
+.go{display:block;text-align:center;text-decoration:none;background:var(--bg);color:var(--accent);font-weight:700;font-size:12px;padding:5px;border-radius:8px}
+.go.off{color:var(--muted);font-weight:500}
+.card{position:relative}
+.av.has{border:1px solid var(--line)}
+.av img{width:22px;height:22px;object-fit:contain}
+.card:hover{border-color:var(--accent)}
+.hit{position:absolute;inset:0;border-radius:var(--r);z-index:1}
+.hit:focus-visible{outline:2px solid var(--accent)}
+.foot{position:relative;z-index:2;pointer-events:none}
+.acts{pointer-events:auto}
+.grid.list .foot{margin-left:auto}
+.empty{text-align:center;color:var(--muted);padding:50px 0}
+dialog{border:0;border-radius:var(--r);padding:22px;background:var(--card);color:var(--text);width:min(420px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,8,25,.55)}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:10px;font:inherit}
+.btns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.btns button{border:0;padding:10px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.ok{background:var(--accent);color:#fff}.no{background:var(--bg);color:var(--text)}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap top"><div><h1>🔗 Mis URLs interesantes</h1><p class="sub" id="count">Cargando…</p></div><button class="icon-btn" id="theme" title="Cambiar tema">🌓</button></div></header>
+<main><div class="wrap">
+<div class="bar">
+<input class="search" id="q" type="search" placeholder="Buscar por nombre, enlace o nota…">
+<div class="tabs" id="tabs"></div>
+<button class="tab" id="imp" title="Cargar un links.json">⬆ Importar</button><input type="file" id="impf" accept=".json,application/json" hidden>
+<button class="tab" id="exp" title="Descargar copia en links.json">⬇ Exportar</button>
+<button class="tab" id="cfgBtn" title="Conectar con tu hoja de Google">☁ Hoja</button>
+<button class="tab" id="view">▦ Tarjetas</button>
+<button class="add" id="addBtn">+ Añadir URL</button>
+</div>
+<div id="msg"></div><div class="d" id="sync" style="margin:8px 4px"></div>
+<div class="grid list" id="grid"></div>
+<div class="empty" id="empty" hidden>No hay enlaces que mostrar.</div>
+</div></main>
+
+<dialog id="gdlg"><div style="font-weight:800;font-size:18px">Nuevo grupo</div>
+<label>Nombre del grupo</label><input id="gN" placeholder="Por ejemplo: Personal" autocomplete="off">
+<div class="btns"><button class="no" id="gCancel">Cancelar</button><button class="ok" id="gSave">Crear grupo</button></div></dialog>
+<dialog id="cdlg"><div style="font-weight:800;font-size:18px">Conectar con tu hoja de Google</div>
+<label>Dirección del script (termina en /exec)</label><input id="cU" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+<div class="btns"><button class="no" id="cOff">Desconectar</button><button class="no" id="cCancel">Cancelar</button><button class="ok" id="cSave">Conectar</button></div></dialog>
+<dialog id="dlg"><div id="dtitle" style="font-weight:800;font-size:18px">Añadir URL</div>
+<label>Nombre</label><input id="fT">
+<label>Enlace</label><input id="fU" placeholder="https://…">
+<label>Grupo (escribe uno nuevo para crearlo)</label><input id="fC" list="cats" autocomplete="off"><datalist id="cats"></datalist>
+<label>Nota (opcional)</label><textarea id="fN" rows="2"></textarea>
+<div class="btns"><button class="no" id="cancel">Cancelar</button><button class="ok" id="save">Guardar</button></div></dialog>
+
+<script>
+const CATS=["Versia","Eroski"];
+let items=[],cat="Todos",term="",editId=null,col=null,fav=false;
+const $=id=>document.getElementById(id);
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+const safe=u=>/^https?:\/\//i.test(u);
+
+
+$("theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+
+function tabs(){
+  const all=["Todos","⭐ Favoritos",...cats()];if(!all.includes(cat))cat="Todos";
+  $("tabs").innerHTML="";
+  all.forEach(c=>{const b=document.createElement("button");b.className="tab"+((c===cat)?" on":"");b.textContent=c;b.onclick=()=>{cat=c;tabs();render()};$("tabs").appendChild(b)});
+  const nb=document.createElement("button");nb.className="tab";nb.textContent="+ Grupo";nb.title="Crear un grupo nuevo";nb.onclick=()=>{$("gN").value="";$("gdlg").showModal();$("gN").focus()};$("tabs").appendChild(nb);
+  if(!["Todos","⭐ Favoritos","Versia","Eroski"].includes(cat)){const dg=document.createElement("button");dg.className="tab";dg.textContent="🗑 Borrar grupo";dg.onclick=()=>{if(dg.dataset.s){const ids=items.filter(i=>i.cat===cat).map(i=>i.id);cat="Todos";extraCat="";ids.forEach(id=>col.doc(id).delete());tabs();render()}else{dg.dataset.s=1;dg.textContent="¿Seguro? Borra sus enlaces";setTimeout(()=>{delete dg.dataset.s;dg.textContent="🗑 Borrar grupo"},3000)}};$("tabs").appendChild(dg)}
+}
+function render(){
+  const g=$("grid");g.innerHTML="";tabs();fillCats();
+  const t=term.toLowerCase();
+  const list=items.filter(i=>!i.placeholder&&(cat==="Todos"||(cat==="⭐ Favoritos"?i.fav:i.cat===cat))&&(!t||[i.title,i.url,i.note].join(" ").toLowerCase().includes(t)))
+    .sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||(a.order??0)-(b.order??0)||a.title.localeCompare(b.title));
+  $("count").textContent=items.filter(i=>!i.placeholder).length+" enlaces guardados";
+  $("empty").hidden=list.length>0;
+  list.forEach(i=>{
+    const c=document.createElement("div");c.className="card";
+    const r=document.createElement("div");r.className="row";
+    const av=document.createElement("div");av.className="av";av.textContent=(i.title||"?")[0].toUpperCase();av.style.background=`linear-gradient(135deg,hsl(${200+hue(i.title)%40} 80% 48%),hsl(${215+hue(i.title)%35} 85% 60%))`;
+    const hs=dom(i.url);if(safe(i.url)&&hs.includes(".")&&!/^\d+\.\d+\.\d+\.\d+$/.test(hs)){const im=new Image();im.alt="";im.onload=()=>{if(im.naturalWidth>16){av.textContent="";av.style.background="#fff";av.classList.add("has");av.append(im)}};im.src="https://www.google.com/s2/favicons?domain="+encodeURIComponent(hs)+"&sz=64"}
+    const w=document.createElement("div");
+    const t1=document.createElement("div");t1.className="t";t1.textContent=i.title;
+    const t2=document.createElement("div");t2.className="d";t2.textContent=dom(i.url)||"Sin enlace todavía";
+    w.append(t1,t2);r.append(av,w);c.append(r);
+    if(i.note){const n=document.createElement("div");n.className="note";n.textContent=i.note;c.append(n)}
+    if(safe(i.url)){const a=document.createElement("a");a.className="hit";a.href=i.url;a.target="_blank";a.rel="noopener noreferrer";a.title=i.url;a.setAttribute("aria-label",i.title);c.append(a)}else{t2.textContent="Sin enlace · pulsa ✏️"}
+    const f=document.createElement("div");f.className="foot";
+    const bd=document.createElement("span");bd.className="badge";bd.textContent=i.cat;
+    const ac=document.createElement("div");ac.className="acts";
+    const bf=mk(i.fav?"⭐":"☆","Favorito",()=>save(i.id,{...strip(i),fav:!i.fav}));
+    const be=mk("✏️","Editar",()=>openDlg(i));
+    const bx=mk("🗑️","Borrar",()=>{if(bx.dataset.s){col.doc(i.id).delete()}else{bx.dataset.s=1;bx.textContent="¿Seguro?";setTimeout(()=>{delete bx.dataset.s;bx.textContent="🗑️"},2500)}});
+    ac.append(bf,be,bx);f.append(bd,ac);c.append(f);g.append(c);
+  });
+}
+const strip=i=>({title:i.title,url:i.url,cat:i.cat,note:i.note||"",fav:!!i.fav,order:i.order??Date.now()});
+let extraCat="";function cats(){return [...new Set(["Versia","Eroski",...items.map(i=>i.cat),extraCat].filter(Boolean))]}
+function fillCats(){$("cats").innerHTML="";cats().forEach(n=>{const o=document.createElement("option");o.value=n;$("cats").append(o)})}
+function mk(t,title,fn){const b=document.createElement("button");b.textContent=t;b.title=title;b.onclick=fn;return b}
+function save(id,data){return col.doc(id).set(data).catch(e=>{$("msg").innerHTML='<div class="msg">No se pudo guardar: '+String(e&&e.message||e).replace(/[<>&]/g,"")+'</div>'})}
+
+function openDlg(i,g){
+  editId=i?i.id:null;
+  $("dtitle").textContent=i?"Editar URL":(g===""?"Nuevo grupo (con su primer enlace)":"Añadir URL");
+  $("fT").value=i?i.title:"";$("fU").value=i?i.url:"";$("fN").value=i?i.note||"":"";
+  $("fC").value=i?i.cat:(g!==undefined?g:(cats().includes(cat)?cat:"Versia"));
+  $("dlg").showModal();if(g==="")$("fC").focus();
+}
+$("gCancel").onclick=()=>$("gdlg").close();
+$("gSave").onclick=()=>{const n=$("gN").value.trim();if(!n){$("gN").focus();return}$("gdlg").close();if(!cats().includes(n)){extraCat=n;col.doc("g"+Date.now().toString(36)).set({title:"(grupo)",url:"",cat:n,note:"",fav:false,order:0,placeholder:true})}cat=n;tabs();render()};
+$("gN").onkeydown=e=>{if(e.key==="Enter")$("gSave").click()};
+$("addBtn").onclick=()=>openDlg(null);
+$("view").onclick=()=>{const l=$("grid").classList.toggle("list");$("view").textContent=l?"▦ Tarjetas":"☰ Lista"};
+$("cancel").onclick=()=>$("dlg").close();
+$("save").onclick=async()=>{
+  const title=$("fT").value.trim();if(!title){$("fT").focus();return}
+  let url=$("fU").value.trim();if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
+  const old=items.find(x=>x.id===editId);
+  const data={title,url,cat:($("fC").value.trim()||"Versia"),note:$("fN").value.trim(),fav:old?!!old.fav:false,order:old?old.order:Date.now()};
+  const id=editId||("l"+Date.now().toString(36));
+  $("dlg").close();await save(id,data);
+};
+$("q").oninput=e=>{term=e.target.value;render()};
+
+tabs();render();
+const KEY="mis-urls-v1",CFG="mis-urls-sync";
+// Pega aquí la dirección de tu script (termina en /exec) y la web funcionará sola en cualquier dispositivo.
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyWEuZf1OqEH-mvZgp0rM_A8-NaoXof_nQwSnmhPPMHiD1oN2OUmEOR2fPHcnIT2LOeNA/exec";
+let cfg=SCRIPT_URL?{url:SCRIPT_URL}:null;
+if(!cfg){try{cfg=JSON.parse(localStorage.getItem(CFG))}catch(e){}}
+let timer=null;
+const st=(t,err)=>{$("sync").textContent=t;$("sync").style.color=err?"#d64545":""};
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}};
+const persist=()=>{local();if(cfg){clearTimeout(timer);st("☁ Guardando…");timer=setTimeout(push,700)}};
+async function push(){
+  try{const r=await fetch(cfg.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({items})});
+    const j=await r.json();if(j.error)throw new Error(j.error);st("☁ Guardado en tu hoja")}
+  catch(e){st("⚠ No se pudo guardar en la hoja. Los cambios quedan en este navegador.",1)}
+}
+async function pull(){
+  st("☁ Cargando desde tu hoja…");
+  try{
+    const r=await fetch(cfg.url);const j=await r.json();
+    if(j.error)throw new Error(j.error);
+    if(j.items.length){items=j.items;local();render();st("☁ Sincronizado con tu hoja")}
+    else if(items.length){await push()}
+    else st("☁ Conectado. La hoja está vacía: pulsa ⬆ Importar para cargar tu links.json.");
+  }catch(e){st("⚠ No se pudo leer la hoja. Revisa la dirección en ☁ Hoja.",1)}
+}
+col={doc:id=>({
+  set:async d=>{const o={id,...d},k=items.findIndex(x=>x.id===id);k>=0?items[k]=o:items.push(o);persist();render()},
+  delete:async()=>{items=items.filter(x=>x.id!==id);persist();render()}
+})};
+async function load(){
+  try{const l=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(l))items=l}catch(e){}
+  render();
+  if(cfg){await pull();return}
+  if(!items.length){
+    try{const r=await fetch("links.json?v="+Date.now());if(r.ok){items=await r.json();local();render()}}catch(e){}
+  }
+  if(!items.length)$("msg").innerHTML='<div class="msg">Aún no hay enlaces. Conecta tu hoja con ☁ Hoja o pulsa ⬆ Importar para cargar un links.json.</div>';
+}
+$("exp").onclick=()=>{const b=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="links.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("imp").onclick=()=>$("impf").click();
+$("impf").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;items=a.filter(x=>x&&x.id&&x.title);$("msg").innerHTML="";persist();render()}
+  catch(x){$("msg").innerHTML='<div class="msg">Ese archivo no es un links.json válido.</div>'}
+  e.target.value="";
+};
+$("cfgBtn").onclick=()=>{$("cU").value=cfg?cfg.url:"";$("cdlg").showModal()};
+$("cCancel").onclick=()=>$("cdlg").close();
+$("cOff").onclick=()=>{cfg=null;try{localStorage.removeItem(CFG)}catch(e){}st("Desconectado de la hoja. Los cambios se guardan solo en este navegador.");$("cdlg").close()};
+$("cSave").onclick=()=>{
+  const url=$("cU").value.trim();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)){st("Revisa la dirección: debe empezar por https://script.google.com y terminar en /exec.",1);$("cdlg").close();return}
+  cfg={url};try{localStorage.setItem(CFG,JSON.stringify(cfg))}catch(e){}
+  $("cdlg").close();pull();
+};
+load();
+</script>
+</body>
+</html>
